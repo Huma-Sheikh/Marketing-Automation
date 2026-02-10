@@ -1,0 +1,1280 @@
+{
+  "name": "Social Media Marketing Automation - Complete",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Social Media Content Creator",
+        "formDescription": "Create AI-powered marketing content for your products",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Category",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Perfume"
+                  },
+                  {
+                    "option": "Fashion"
+                  },
+                  {
+                    "option": "Technology"
+                  },
+                  {
+                    "option": "Food & Beverage"
+                  },
+                  {
+                    "option": "Beauty & Cosmetics"
+                  },
+                  {
+                    "option": "Jewelry"
+                  },
+                  {
+                    "option": "Home Decor"
+                  },
+                  {
+                    "option": "Fitness"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Company Name",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Product Name",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Product Description",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Target Audience",
+              "fieldType": "text",
+              "requiredField": true,
+              "placeholder": "e.g., Women 25-45, Tech enthusiasts"
+            },
+            {
+              "fieldLabel": "Brand Colors (comma separated)",
+              "fieldType": "text",
+              "requiredField": false,
+              "placeholder": "#000000, #FFD700"
+            },
+            {
+              "fieldLabel": "Mood/Vibe",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Elegant & Sophisticated"
+                  },
+                  {
+                    "option": "Fun & Playful"
+                  },
+                  {
+                    "option": "Bold & Edgy"
+                  },
+                  {
+                    "option": "Minimal & Clean"
+                  },
+                  {
+                    "option": "Luxurious & Premium"
+                  },
+                  {
+                    "option": "Natural & Organic"
+                  },
+                  {
+                    "option": "Modern & Tech"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Product Image (Optional)",
+              "fieldType": "file",
+              "requiredField": false,
+              "acceptFileTypes": "image/*"
+            },
+            {
+              "fieldLabel": "Number of Variations",
+              "fieldType": "number",
+              "requiredField": false,
+              "placeholder": "1-3"
+            },
+            {
+              "fieldLabel": "Posting Platforms",
+              "fieldType": "multiselect",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Instagram"
+                  },
+                  {
+                    "option": "LinkedIn"
+                  },
+                  {
+                    "option": "TikTok"
+                  },
+                  {
+                    "option": "Facebook"
+                  },
+                  {
+                    "option": "Twitter"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Schedule Post (Optional)",
+              "fieldType": "datetime",
+              "requiredField": false
+            }
+          ]
+        },
+        "options": {
+          "showSubmitButton": true,
+          "submitButtonLabel": "Generate Content"
+        }
+      },
+      "name": "Form Trigger - User Input",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "id": "form-trigger-1",
+      "webhookId": "social-media-form"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "uuid-1",
+              "name": "category",
+              "value": "={{ $json.category }}",
+              "type": "string"
+            },
+            {
+              "id": "uuid-2",
+              "name": "companyName",
+              "value": "={{ $json.companyName }}",
+              "type": "string"
+            },
+            {
+              "id": "uuid-3",
+              "name": "productName",
+              "value": "={{ $json.productName }}",
+              "type": "string"
+            },
+            {
+              "id": "uuid-4",
+              "name": "productDescription",
+              "value": "={{ $json.productDescription }}",
+              "type": "string"
+            },
+            {
+              "id": "uuid-5",
+              "name": "targetAudience",
+              "value": "={{ $json.targetAudience }}",
+              "type": "string"
+            },
+            {
+              "id": "uuid-6",
+              "name": "brandColors",
+              "value": "={{ $json.brandColors || '#000000, #FFFFFF' }}",
+              "type": "string"
+            },
+            {
+              "id": "uuid-7",
+              "name": "mood",
+              "value": "={{ $json.mood }}",
+              "type": "string"
+            },
+            {
+              "id": "uuid-8",
+              "name": "platforms",
+              "value": "={{ $json.platforms }}",
+              "type": "array"
+            },
+            {
+              "id": "uuid-9",
+              "name": "variations",
+              "value": "={{ $json.variations || 1 }}",
+              "type": "number"
+            },
+            {
+              "id": "uuid-10",
+              "name": "scheduleTime",
+              "value": "={{ $json.scheduleTime || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "uuid-11",
+              "name": "contentId",
+              "value": "={{ $now.toISO() }}_{{ $json.productName.replace(/\\s/g, '_') }}",
+              "type": "string"
+            },
+            {
+              "id": "uuid-12",
+              "name": "productImage",
+              "value": "={{ $json.productImage || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Set Input Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        460,
+        300
+      ],
+      "id": "set-input-1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "={{ $credentials.geminiApiKey }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": []
+        },
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [{\n    \"parts\": [{\n      \"text\": \"You are an expert marketing creative director and AI image prompt engineer. Create a detailed, professional image generation prompt for a social media marketing post.\\n\\nProduct Details:\\n- Category: {{ $json.category }}\\n- Company: {{ $json.companyName }}\\n- Product: {{ $json.productName }}\\n- Description: {{ $json.productDescription }}\\n- Target Audience: {{ $json.targetAudience }}\\n- Brand Colors: {{ $json.brandColors }}\\n- Mood/Vibe: {{ $json.mood }}\\n\\nCreate a prompt that will generate a stunning, professional marketing image optimized for social media. The prompt should include:\\n\\n1. Visual Composition: Main subject placement, rule of thirds, focal points\\n2. Lighting: Type of lighting (natural, studio, dramatic, soft), direction, quality\\n3. Color Palette: Specific colors matching brand, color harmony, contrast\\n4. Product Styling: How the product should be displayed, angles, size\\n5. Background: Environment, props, textures, depth\\n6. Atmosphere: Overall mood, emotion, feeling the image should convey\\n7. Technical Details: Photo quality, resolution indicators, camera style\\n8. Brand Consistency: Elements that reinforce brand identity\\n\\nIMPORTANT:\\n- Make it highly detailed and specific\\n- Include photography/art style (e.g., 'professional product photography', 'minimalist studio shot', 'lifestyle photography')\\n- Add quality enhancers: 'high resolution', 'sharp focus', '8k quality', 'professional lighting'\\n- Include negative aspects to avoid: 'no text', 'no watermarks', 'no blurriness'\\n\\nReturn ONLY the image generation prompt as a single paragraph, no additional explanation or formatting.\"\n    }]\n  }]\n}",
+        "options": {}
+      },
+      "name": "Gemini - Generate Image Prompt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        300
+      ],
+      "id": "gemini-prompt-1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "uuid-13",
+              "name": "imagePrompt",
+              "value": "={{ $json.candidates[0].content.parts[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Extract Image Prompt",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        900,
+        300
+      ],
+      "id": "extract-prompt-1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-xl-base-1.0",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $credentials.huggingfaceApiKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": []
+        },
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"inputs\": \"{{ $('Extract Image Prompt').item.json.imagePrompt }}\",\n  \"parameters\": {\n    \"negative_prompt\": \"blurry, low quality, distorted, watermark, text, logo, signature, username, grainy, pixelated, amateur\",\n    \"num_inference_steps\": 50,\n    \"guidance_scale\": 7.5\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "name": "Hugging Face - Generate Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        300
+      ],
+      "id": "huggingface-image-1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "={{ $credentials.geminiApiKey }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": []
+        },
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [{\n    \"parts\": [{\n      \"text\": \"You are a social media copywriting expert. Create engaging, platform-specific captions for a product.\\n\\nProduct Details:\\n- Category: {{ $('Set Input Data').item.json.category }}\\n- Company: {{ $('Set Input Data').item.json.companyName }}\\n- Product: {{ $('Set Input Data').item.json.productName }}\\n- Description: {{ $('Set Input Data').item.json.productDescription }}\\n- Target Audience: {{ $('Set Input Data').item.json.targetAudience }}\\n- Mood: {{ $('Set Input Data').item.json.mood }}\\n\\nGenerate platform-optimized captions:\\n\\n1. INSTAGRAM (150-200 characters):\\n   - Start with a hook\\n   - Include 3-5 relevant emojis naturally integrated\\n   - Add 8-12 trending hashtags\\n   - Call-to-action at the end\\n   - Engaging and visual\\n\\n2. LINKEDIN (200-250 characters):\\n   - Professional and value-focused\\n   - Industry insights or benefits\\n   - No emojis or minimal professional ones\\n   - 3-5 professional hashtags\\n   - B2B appropriate tone\\n\\n3. TIKTOK (100-150 characters):\\n   - Short, punchy, trend-aware\\n   - Use trending phrases\\n   - 2-3 emojis\\n   - 3-5 viral hashtags\\n   - Create curiosity/FOMO\\n\\n4. FACEBOOK (150-200 characters):\\n   - Community-focused\\n   - Conversational tone\\n   - Question or engagement prompt\\n   - 1-2 emojis\\n   - 3-5 hashtags\\n\\n5. TWITTER (220-250 characters):\\n   - Concise and witty\\n   - News-worthy angle\\n   - 1-2 emojis\\n   - 2-3 hashtags\\n   - Thread-starter potential\\n\\nReturn ONLY a JSON object with this exact structure:\\n{\\n  \\\"instagram\\\": \\\"caption here\\\",\\n  \\\"linkedin\\\": \\\"caption here\\\",\\n  \\\"tiktok\\\": \\\"caption here\\\",\\n  \\\"facebook\\\": \\\"caption here\\\",\\n  \\\"twitter\\\": \\\"caption here\\\"\\n}\\n\\nNo additional text, just the JSON.\"\n    }]\n  }]\n}",
+        "options": {}
+      },
+      "name": "Gemini - Generate Captions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        500
+      ],
+      "id": "gemini-captions-1"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "mergeByPosition",
+        "options": {}
+      },
+      "name": "Merge Image & Captions",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1340,
+        400
+      ],
+      "id": "merge-1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the Gemini captions response and extract JSON\nconst captionsText = $input.item.json.candidates[0].content.parts[0].text;\n\n// Extract JSON from the response (handle potential markdown formatting)\nlet captionsJson;\ntry {\n  // Try to parse directly\n  captionsJson = JSON.parse(captionsText);\n} catch (e) {\n  // If that fails, try to extract JSON from markdown code blocks\n  const jsonMatch = captionsText.match(/```json\\s*([\\s\\S]*?)\\s*```/) || \n                    captionsText.match(/```\\s*([\\s\\S]*?)\\s*```/) ||\n                    [null, captionsText];\n  captionsJson = JSON.parse(jsonMatch[1].trim());\n}\n\n// Get the image data from the other input\nconst imageData = $input.all()[0].binary.data;\nconst inputData = $('Set Input Data').item.json;\nconst imagePrompt = $('Extract Image Prompt').item.json.imagePrompt;\n\n// Return combined data\nreturn {\n  json: {\n    contentId: inputData.contentId,\n    category: inputData.category,\n    companyName: inputData.companyName,\n    productName: inputData.productName,\n    productDescription: inputData.productDescription,\n    targetAudience: inputData.targetAudience,\n    brandColors: inputData.brandColors,\n    mood: inputData.mood,\n    platforms: inputData.platforms,\n    scheduleTime: inputData.scheduleTime,\n    imagePrompt: imagePrompt,\n    captions: captionsJson,\n    generatedAt: new Date().toISOString()\n  },\n  binary: {\n    image: imageData\n  }\n};"
+      },
+      "name": "Process & Combine Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        400
+      ],
+      "id": "process-combine-1"
+    },
+    {
+      "parameters": {
+        "formTitle": "Review & Approve Content",
+        "formDescription": "=Review the AI-generated marketing content for {{ $json.productName }}",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Generated Image",
+              "fieldType": "text",
+              "requiredField": false,
+              "fieldOptions": {
+                "description": "=<img src='data:image/png;base64,{{ $binary.image.data }}' style='max-width: 100%; border-radius: 8px; margin: 20px 0;' />"
+              }
+            },
+            {
+              "fieldLabel": "Image Prompt Used",
+              "fieldType": "textarea",
+              "requiredField": false,
+              "fieldOptions": {
+                "defaultValue": "={{ $json.imagePrompt }}"
+              }
+            },
+            {
+              "fieldLabel": "Instagram Caption",
+              "fieldType": "textarea",
+              "requiredField": false,
+              "fieldOptions": {
+                "defaultValue": "={{ $json.captions.instagram }}"
+              }
+            },
+            {
+              "fieldLabel": "LinkedIn Caption",
+              "fieldType": "textarea",
+              "requiredField": false,
+              "fieldOptions": {
+                "defaultValue": "={{ $json.captions.linkedin }}"
+              }
+            },
+            {
+              "fieldLabel": "TikTok Caption",
+              "fieldType": "textarea",
+              "requiredField": false,
+              "fieldOptions": {
+                "defaultValue": "={{ $json.captions.tiktok }}"
+              }
+            },
+            {
+              "fieldLabel": "Facebook Caption",
+              "fieldType": "textarea",
+              "requiredField": false,
+              "fieldOptions": {
+                "defaultValue": "={{ $json.captions.facebook }}"
+              }
+            },
+            {
+              "fieldLabel": "Twitter Caption",
+              "fieldType": "textarea",
+              "requiredField": false,
+              "fieldOptions": {
+                "defaultValue": "={{ $json.captions.twitter }}"
+              }
+            },
+            {
+              "fieldLabel": "Approval Decision",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Approve & Post Now"
+                  },
+                  {
+                    "option": "Approve & Schedule"
+                  },
+                  {
+                    "option": "Edit Captions Only"
+                  },
+                  {
+                    "option": "Regenerate Image"
+                  },
+                  {
+                    "option": "Regenerate All"
+                  },
+                  {
+                    "option": "Reject"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Feedback/Changes (if rejecting or regenerating)",
+              "fieldType": "textarea",
+              "requiredField": false
+            }
+          ]
+        },
+        "options": {
+          "showSubmitButton": true,
+          "submitButtonLabel": "Submit Decision"
+        }
+      },
+      "name": "Approval Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2,
+      "position": [
+        1780,
+        400
+      ],
+      "id": "approval-form-1",
+      "webhookId": "content-approval"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "condition-1",
+              "leftValue": "={{ $json.decision }}",
+              "rightValue": "Approve & Post Now",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "condition-2",
+              "leftValue": "={{ $json.decision }}",
+              "rightValue": "Approve & Schedule",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "name": "Check Approval Status",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2000,
+        400
+      ],
+      "id": "check-approval-1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assignment-1",
+              "name": "approved",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "assignment-2",
+              "name": "postNow",
+              "value": "={{ $json.decision === 'Approve & Post Now' }}",
+              "type": "boolean"
+            },
+            {
+              "id": "assignment-3",
+              "name": "scheduleTime",
+              "value": "={{ $json.scheduleTime }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Set Approved",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        2220,
+        300
+      ],
+      "id": "set-approved-1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assignment-4",
+              "name": "approved",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "assignment-5",
+              "name": "action",
+              "value": "={{ $json.decision }}",
+              "type": "string"
+            },
+            {
+              "id": "assignment-6",
+              "name": "feedback",
+              "value": "={{ $json.feedback }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Set Rejected",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        2220,
+        500
+      ],
+      "id": "set-rejected-1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "name": "Split By Platform",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        2440,
+        300
+      ],
+      "id": "split-platforms-1"
+    },
+    {
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.platforms }}",
+                    "rightValue": "Instagram",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "output": 0
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.platforms }}",
+                    "rightValue": "LinkedIn",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "output": 1
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.platforms }}",
+                    "rightValue": "TikTok",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "output": 2
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.platforms }}",
+                    "rightValue": "Facebook",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "output": 3
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.platforms }}",
+                    "rightValue": "Twitter",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "output": 4
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Route to Platform",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        2660,
+        300
+      ],
+      "id": "route-platform-1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v18.0/{{ $credentials.instagramAccountId }}/media",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": []
+        },
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"image_url\": \"data:image/png;base64,{{ $binary.image.data }}\",\n  \"caption\": \"{{ $('Process & Combine Data').item.json.captions.instagram }}\",\n  \"access_token\": \"{{ $credentials.facebookAccessToken }}\"\n}",
+        "options": {}
+      },
+      "name": "Post to Instagram",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2880,
+        100
+      ],
+      "id": "post-instagram-1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/v2/ugcPosts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Restli-Protocol-Version",
+              "value": "2.0.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": []
+        },
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"author\": \"urn:li:person:{{ $credentials.linkedinPersonId }}\",\n  \"lifecycleState\": \"PUBLISHED\",\n  \"specificContent\": {\n    \"com.linkedin.ugc.ShareContent\": {\n      \"shareCommentary\": {\n        \"text\": \"{{ $('Process & Combine Data').item.json.captions.linkedin }}\"\n      },\n      \"shareMediaCategory\": \"IMAGE\",\n      \"media\": [{\n        \"status\": \"READY\",\n        \"description\": {\n          \"text\": \"{{ $('Process & Combine Data').item.json.productName }}\"\n        },\n        \"media\": \"{{ $binary.image.data }}\",\n        \"title\": {\n          \"text\": \"{{ $('Process & Combine Data').item.json.productName }}\"\n        }\n      }]\n    }\n  },\n  \"visibility\": {\n    \"com.linkedin.ugc.MemberNetworkVisibility\": \"PUBLIC\"\n  }\n}",
+        "options": {}
+      },
+      "name": "Post to LinkedIn",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2880,
+        220
+      ],
+      "id": "post-linkedin-1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://open.tiktokapis.com/v2/post/publish/video/init/",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": []
+        },
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post_info\": {\n    \"title\": \"{{ $('Process & Combine Data').item.json.captions.tiktok }}\",\n    \"privacy_level\": \"PUBLIC\",\n    \"disable_duet\": false,\n    \"disable_comment\": false,\n    \"disable_stitch\": false,\n    \"video_cover_timestamp_ms\": 1000\n  },\n  \"source_info\": {\n    \"source\": \"FILE_UPLOAD\",\n    \"video_size\": {{ $binary.image.fileSize }},\n    \"chunk_size\": 10000000,\n    \"total_chunk_count\": 1\n  }\n}",
+        "options": {}
+      },
+      "name": "Post to TikTok",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2880,
+        340
+      ],
+      "id": "post-tiktok-1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v18.0/{{ $credentials.facebookPageId }}/photos",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": []
+        },
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"url\": \"data:image/png;base64,{{ $binary.image.data }}\",\n  \"caption\": \"{{ $('Process & Combine Data').item.json.captions.facebook }}\",\n  \"access_token\": \"{{ $credentials.facebookAccessToken }}\"\n}",
+        "options": {}
+      },
+      "name": "Post to Facebook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2880,
+        460
+      ],
+      "id": "post-facebook-1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.twitter.com/2/tweets",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": []
+        },
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"{{ $('Process & Combine Data').item.json.captions.twitter }}\"\n}",
+        "options": {}
+      },
+      "name": "Post to Twitter",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2880,
+        580
+      ],
+      "id": "post-twitter-1"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "mergeByPosition",
+        "options": {}
+      },
+      "name": "Merge All Posts",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        3100,
+        340
+      ],
+      "id": "merge-posts-1"
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Social Media Analytics"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "list",
+          "cachedResultName": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "contentId": "={{ $('Process & Combine Data').item.json.contentId }}",
+            "timestamp": "={{ $now.toISO() }}",
+            "category": "={{ $('Process & Combine Data').item.json.category }}",
+            "companyName": "={{ $('Process & Combine Data').item.json.companyName }}",
+            "productName": "={{ $('Process & Combine Data').item.json.productName }}",
+            "platforms": "={{ $('Process & Combine Data').item.json.platforms.join(', ') }}",
+            "instagramPostId": "={{ $json.instagram?.id || 'N/A' }}",
+            "linkedinPostId": "={{ $json.linkedin?.id || 'N/A' }}",
+            "tiktokPostId": "={{ $json.tiktok?.id || 'N/A' }}",
+            "facebookPostId": "={{ $json.facebook?.id || 'N/A' }}",
+            "twitterPostId": "={{ $json.twitter?.data?.id || 'N/A' }}",
+            "status": "Posted"
+          }
+        },
+        "options": {}
+      },
+      "name": "Log to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.4,
+      "position": [
+        3320,
+        340
+      ],
+      "id": "log-sheets-1"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"success\": true,\n  \"message\": \"Content successfully posted to {{ $('Process & Combine Data').item.json.platforms.join(', ') }}!\",\n  \"contentId\": \"{{ $('Process & Combine Data').item.json.contentId }}\",\n  \"productName\": \"{{ $('Process & Combine Data').item.json.productName }}\",\n  \"postedAt\": \"{{ $now.toISO() }}\",\n  \"platforms\": {{ $('Process & Combine Data').item.json.platforms }},\n  \"analytics\": {\n    \"instagramPostId\": \"{{ $('Merge All Posts').item.json.instagram?.id || 'N/A' }}\",\n    \"linkedinPostId\": \"{{ $('Merge All Posts').item.json.linkedin?.id || 'N/A' }}\",\n    \"tiktokPostId\": \"{{ $('Merge All Posts').item.json.tiktok?.id || 'N/A' }}\",\n    \"facebookPostId\": \"{{ $('Merge All Posts').item.json.facebook?.id || 'N/A' }}\",\n    \"twitterPostId\": \"{{ $('Merge All Posts').item.json.twitter?.data?.id || 'N/A' }}\"\n  }\n}",
+        "options": {}
+      },
+      "name": "Success Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3540,
+        340
+      ],
+      "id": "success-response-1"
+    }
+  ],
+  "connections": {
+    "Form Trigger - User Input": {
+      "main": [
+        [
+          {
+            "node": "Set Input Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Input Data": {
+      "main": [
+        [
+          {
+            "node": "Gemini - Generate Image Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini - Generate Image Prompt": {
+      "main": [
+        [
+          {
+            "node": "Extract Image Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Image Prompt": {
+      "main": [
+        [
+          {
+            "node": "Hugging Face - Generate Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hugging Face - Generate Image": {
+      "main": [
+        [
+          {
+            "node": "Merge Image & Captions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini - Generate Captions": {
+      "main": [
+        [
+          {
+            "node": "Merge Image & Captions",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Image & Captions": {
+      "main": [
+        [
+          {
+            "node": "Process & Combine Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process & Combine Data": {
+      "main": [
+        [
+          {
+            "node": "Approval Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval Form": {
+      "main": [
+        [
+          {
+            "node": "Check Approval Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Approval Status": {
+      "main": [
+        [
+          {
+            "node": "Set Approved",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Approved": {
+      "main": [
+        [
+          {
+            "node": "Split By Platform",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split By Platform": {
+      "main": [
+        [
+          {
+            "node": "Route to Platform",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route to Platform": {
+      "main": [
+        [
+          {
+            "node": "Post to Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post to LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post to TikTok",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post to Facebook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post to Twitter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to Instagram": {
+      "main": [
+        [
+          {
+            "node": "Merge All Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to LinkedIn": {
+      "main": [
+        [
+          {
+            "node": "Merge All Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to TikTok": {
+      "main": [
+        [
+          {
+            "node": "Merge All Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to Facebook": {
+      "main": [
+        [
+          {
+            "node": "Merge All Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to Twitter": {
+      "main": [
+        [
+          {
+            "node": "Merge All Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge All Posts": {
+      "main": [
+        [
+          {
+            "node": "Log to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2024-02-10T12:00:00.000Z",
+  "versionId": "1"
+}
